@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShardLAB Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toast-notification" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <div id="info-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Component Details</h3>
+                <button id="close-modal" class="close-modal-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <h1 class="logo">ShardLAB</h1>
+                    <svg class="shard-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="14,2 19,14 10,22 5,10" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="logo-underline"></div>
+            </div>
+            
+            <div class="sidebar-actions">
+                <button class="action-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                    Upload
+                </button>
+                <button class="action-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1"/></svg>
+                    Connect
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="nav-pill">
+                    <button class="nav-btn" data-target="library">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        Library
+                    </button>
+                    <button class="nav-btn" data-target="training">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        AI Training
+                    </button>
+                    <button class="nav-btn" data-target="settings">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        Settings
+                    </button>
+                </div>
+            </header>
+            
+            <section class="display-area">
+                <div id="view-default" class="view-section active">
+                    <h2 class="main-title">Select a Category</h2>
+                </div>
+
+                <div id="view-library" class="view-section">
+                    <h2 class="main-title">Library</h2>
+                    <div class="folders-container">
+                        <div class="folder-group">
+                            <button class="folder-toggle">
+                                Found Compatible
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                            </button>
+                            <div class="folder-content">
+                                <div class="item-card">
+                                    <div class="item-label">
+                                        <svg class="clay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6h10M6 10h12M8 3h8v3H8zM5 10c0 5 2 11 7 11s7-6 7-11H5z"/></svg>
+                                        <span>R1 = R2</span>
+                                    </div>
+                                    <button class="info-btn" data-components="R1,R2">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                    </button>
+                                </div>
+                                <div class="item-card">
+                                    <div class="item-label">
+                                        <svg class="clay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6h10M6 10h12M8 3h8v3H8zM5 10c0 5 2 11 7 11s7-6 7-11H5z"/></svg>
+                                        <span>Br1 = Br2</span>
+                                    </div>
+                                    <button class="info-btn" data-components="Br1,Br2">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="folder-group">
+                            <button class="folder-toggle">
+                                No Compatibility Found Yet
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                            </button>
+                            <div class="folder-content">
+                                <div class="item-card">
+                                    <div class="item-label">
+                                        <svg class="clay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6h10M6 10h12M8 3h8v3H8zM5 10c0 5 2 11 7 11s7-6 7-11H5z"/></svg>
+                                        <span>Y1</span>
+                                    </div>
+                                    <button class="info-btn" data-components="Y1">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                    </button>
+                                </div>
+                                <div class="item-card">
+                                    <div class="item-label">
+                                        <svg class="clay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6h10M6 10h12M8 3h8v3H8zM5 10c0 5 2 11 7 11s7-6 7-11H5z"/></svg>
+                                        <span>Y2</span>
+                                    </div>
+                                    <button class="info-btn" data-components="Y2">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                    </button>
+                                </div>
+                                <div class="item-card">
+                                    <div class="item-label">
+                                        <svg class="clay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6h10M6 10h12M8 3h8v3H8zM5 10c0 5 2 11 7 11s7-6 7-11H5z"/></svg>
+                                        <span>Bl1</span>
+                                    </div>
+                                    <button class="info-btn" data-components="Bl1">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                    </button>
+                                </div>
+                                <div class="item-card">
+                                    <div class="item-label">
+                                        <svg class="clay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6h10M6 10h12M8 3h8v3H8zM5 10c0 5 2 11 7 11s7-6 7-11H5z"/></svg>
+                                        <span>Bl2</span>
+                                    </div>
+                                    <button class="info-btn" data-components="Bl2">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-training" class="view-section">
+                    <h2 class="main-title">AI Training</h2>
+                    <div class="training-workspace">
+                        <div class="selection-container">
+                            <div class="container-label">Component 1</div>
+                            <div class="select-wrapper">
+                                <svg class="clay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6h10M6 10h12M8 3h8v3H8zM5 10c0 5 2 11 7 11s7-6 7-11H5z"/></svg>
+                                <select id="comp-a" class="custom-select">
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="Y1">Y1</option>
+                                    <option value="Y2">Y2</option>
+                                    <option value="Bl1">Bl1</option>
+                                    <option value="Bl2">Bl2</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="equals-symbol">=</div>
+
+                        <div class="selection-container">
+                            <div class="container-label">Component 2</div>
+                            <div class="select-wrapper">
+                                <svg class="clay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6h10M6 10h12M8 3h8v3H8zM5 10c0 5 2 11 7 11s7-6 7-11H5z"/></svg>
+                                <select id="comp-b" class="custom-select">
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="Y1">Y1</option>
+                                    <option value="Y2">Y2</option>
+                                    <option value="Bl1">Bl1</option>
+                                    <option value="Bl2">Bl2</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="run-training-btn" class="action-btn train-btn">Test Compatibility</button>
+                </div>
+
+                <div id="view-settings" class="view-section">
+                    <h2 class="main-title">Settings</h2>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
